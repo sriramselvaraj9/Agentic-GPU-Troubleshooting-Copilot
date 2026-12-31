@@ -16,5 +16,6 @@ def get_llm_provider(settings: Settings | None = None) -> LLMProvider:
             timeout_seconds=cfg.llm_timeout_seconds,
             max_retries=cfg.llm_max_retries,
             default_temperature=cfg.llm_temperature,
+            max_tokens=cfg.llm_max_tokens,
         )
     return MockLLMProvider(model=cfg.llm_model)

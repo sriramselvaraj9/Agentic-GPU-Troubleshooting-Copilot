@@ -25,6 +25,7 @@ class OpenAICompatibleProvider(LLMProvider):
         timeout_seconds: float = 30.0,
         max_retries: int = 2,
         default_temperature: float = 0.1,
+        max_tokens: int = 220,
     ) -> None:
         self._base_url = base_url.rstrip("/")
         self._model = model
@@ -32,6 +33,7 @@ class OpenAICompatibleProvider(LLMProvider):
         self._timeout = timeout_seconds
         self._max_retries = max_retries
         self._default_temperature = default_temperature
+        self._max_tokens = max_tokens
 
     @property
     def provider_name(self) -> str:
@@ -88,6 +90,7 @@ class OpenAICompatibleProvider(LLMProvider):
         payload = {
             "model": self._model,
             "temperature": self._default_temperature if temperature is None else temperature,
+            "max_tokens": self._max_tokens,
             "messages": [
                 {"role": "system", "content": system_prompt},
                 {"role": "user", "content": user_prompt},
