@@ -7,6 +7,7 @@ from app.api.deps import get_active_gpu_provider, get_current_user
 from app.core.database import get_db_session
 from app.infrastructure.gpu_provider import GPUProvider
 from app.models.user import User
+from app.repositories.agent_repo import AgentExecutionRepository, IncidentRepository
 from app.schemas.dashboard import DashboardMetricsResponse, DashboardOverviewResponse
 from app.services.dashboard_service import DashboardService
 
@@ -19,7 +20,12 @@ async def dashboard_overview(
     session: AsyncSession = Depends(get_db_session),
     provider: GPUProvider = Depends(get_active_gpu_provider),
 ) -> DashboardOverviewResponse:
-    return await DashboardService(session, provider).get_overview()
+    open_incidents = await IncidentRepository(session).count_open()
+    pending_approvals = await AgentExecutionRepository(session).count_pending_approvals()
+    return await DashboardService(session, provider).get_overview(
+        open_incidents=open_incidents,
+        pending_approvals=pending_approvals,
+    )
 
 
 @router.get("/metrics", response_model=DashboardMetricsResponse)

@@ -78,6 +78,11 @@ class Settings(BaseSettings):
     rag_min_relevance_score: float = Field(default=0.18, ge=0.0, le=1.0)
     max_upload_size_mb: int = Field(default=15, ge=1, le=100)
 
+    # Agent & safe execution controls
+    agent_max_iterations: int = Field(default=12, ge=3, le=30)
+    agent_max_retries: int = Field(default=2, ge=0, le=5)
+    execution_command_timeout_seconds: float = Field(default=15.0, gt=0.5, le=120.0)
+
     @property
     def cors_origins_list(self) -> list[str]:
         """Parse comma-separated CORS origins into a clean list."""
