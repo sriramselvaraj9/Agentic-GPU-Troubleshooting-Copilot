@@ -27,10 +27,23 @@
   - `ruff check app tests alembic`: `All checks passed!`.
   - `pytest -v`: `24 passed in 6.20s` (0 warnings).
 
-## Phase 3: LLM & RAG (In Progress)
-- Pending.
+## Phase 3: LLM & RAG (Completed & Verified)
+- **Date:** 2026-12-31
+- **Status:** Passed
+- **What was built:**
+  - LLM provider abstraction (`app/llm/`): `MockLLMProvider` (default, zero API keys, `is_mock=True`) and `OpenAICompatibleProvider` (works with hosted OpenAI / Ollama / vLLM, structured JSON output, timeouts, retry backoff, token usage tracking).
+  - `knowledge_documents` model + Alembic migration `0002_knowledge_documents`.
+  - Document ingestion (`PDF`, `TXT`, `MD`, `JSON`): text extraction/cleaning, prompt-injection screening, configurable overlapping chunking, SHA-256 deduplication, re-indexing, Qdrant upsert/delete.
+  - Embedders: `SentenceTransformerEmbedder` (`[embeddings]` optional extra) and lightweight offline `TokenHashEmbedder` (384-dim cosine default for fast CPU-only builds).
+  - Citation-aware retrieval with relevance threshold (`evidence_sufficient` flag & refusal message when below threshold) and `<untrusted_document_data>` fencing.
+  - Knowledge APIs: `/api/v1/knowledge/{upload,documents,documents/{id},documents/{id}/reindex,search}` + DELETE.
+  - 6 original sample docs under `data/sample_docs/` explicitly marked as non-official sample docs.
+- **Verification results:**
+  - `alembic upgrade head`: applied `0002_knowledge_documents`.
+  - `ruff check app tests alembic`: `All checks passed!`.
+  - `pytest -v`: `32 passed in 8.34s`.
 
-## Phase 4: Multi-Agent LangGraph & Execution (Pending)
+## Phase 4: Multi-Agent LangGraph & Execution (In Progress)
 - Pending.
 
 ## Phase 5: Next.js Frontend (Pending)

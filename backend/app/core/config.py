@@ -60,6 +60,24 @@ class Settings(BaseSettings):
     simulation_gpu_count: int = Field(default=6, ge=1, le=64)
     default_vram_safety_margin_pct: float = Field(default=20.0, ge=0.0, le=100.0)
 
+    # LLM configuration (mock default requires zero API keys)
+    llm_model: str = Field(default="mock-gpu-copilot-v1")
+    llm_base_url: str = Field(default="http://localhost:11434/v1")
+    llm_api_key: str | None = Field(default=None)
+    llm_timeout_seconds: float = Field(default=30.0, gt=0.5, le=300.0)
+    llm_max_retries: int = Field(default=2, ge=0, le=5)
+    llm_temperature: float = Field(default=0.1, ge=0.0, le=2.0)
+
+    # RAG & Knowledge Base
+    qdrant_collection: str = Field(default="gpu_copilot_knowledge")
+    embedding_provider: Literal["token_hash", "sentence_transformers"] = Field(default="token_hash")
+    embedding_model: str = Field(default="all-MiniLM-L6-v2")
+    rag_chunk_size: int = Field(default=700, ge=100, le=4000)
+    rag_chunk_overlap: int = Field(default=120, ge=0, le=1000)
+    rag_top_k: int = Field(default=5, ge=1, le=20)
+    rag_min_relevance_score: float = Field(default=0.18, ge=0.0, le=1.0)
+    max_upload_size_mb: int = Field(default=15, ge=1, le=100)
+
     @property
     def cors_origins_list(self) -> list[str]:
         """Parse comma-separated CORS origins into a clean list."""

@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "gpu-copilot-backend"
-version = "0.2.0"
+version = "0.3.0"
 description = "Agentic GPU Workload Reliability & Optimization Copilot - Backend API"
 requires-python = ">=3.12"
 dependencies = [
@@ -20,16 +20,21 @@ dependencies = [
     "qdrant-client>=1.12.1,<1.13.0",
     "pyjwt>=2.10.1,<3.0",
     "argon2-cffi>=23.1.0,<24.0",
+    "httpx>=0.28.1,<1.0",
+    "python-multipart>=0.0.19,<1.0",
+    "pypdf>=5.1.0,<6.0",
 ]
 
 [project.optional-dependencies]
 nvml = [
     "nvidia-ml-py>=12.560.30,<13.0",
 ]
+embeddings = [
+    "sentence-transformers>=3.3.1,<4.0",
+]
 dev = [
     "pytest>=8.3.4,<9.0",
     "pytest-asyncio>=0.25.0,<1.0",
-    "httpx>=0.28.1,<1.0",
     "ruff>=0.8.4,<1.0",
 ]
 
