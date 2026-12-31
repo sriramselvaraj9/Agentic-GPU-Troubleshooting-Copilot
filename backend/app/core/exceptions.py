@@ -64,7 +64,7 @@ def register_exception_handlers(app: FastAPI, *, debug: bool = False) -> None:
     @app.exception_handler(RequestValidationError)
     async def handle_validation_error(_: Request, exc: RequestValidationError) -> JSONResponse:
         return JSONResponse(
-            status_code=status.HTTP_422_UNPROCESSABLE_ENTITY,
+            status_code=status.HTTP_422_UNPROCESSABLE_CONTENT,
             content=_error_payload("validation_error", "Request validation failed", exc.errors()),
         )
 

@@ -20,6 +20,8 @@ RUN python -c "import pathlib, tomllib; p=tomllib.loads(pathlib.Path('pyproject.
     && pip install -r /tmp/reqs.txt \
     && rm /tmp/reqs.txt
 
+COPY alembic.ini ./
+COPY alembic ./alembic
 COPY app ./app
 COPY tests ./tests
 

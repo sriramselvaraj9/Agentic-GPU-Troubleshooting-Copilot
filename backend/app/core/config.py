@@ -19,16 +19,16 @@ class Settings(BaseSettings):
 
     # Application metadata
     app_name: str = Field(default="GPU Copilot")
-    app_version: str = Field(default="0.1.0")
+    app_version: str = Field(default="0.2.0")
     app_env: Literal["development", "testing", "production"] = Field(default="development")
     debug: bool = Field(default=False)
     log_level: Literal["DEBUG", "INFO", "WARNING", "ERROR", "CRITICAL"] = Field(default="INFO")
     api_v1_prefix: str = Field(default="/api/v1")
     cors_origins: str = Field(default="http://localhost:3000,http://127.0.0.1:3000")
 
-    # Provider modes (Phase 1 defaults require no paid API keys or GPU hardware)
-    llm_provider: Literal["mock", "ollama", "openai", "anthropic", "gemini"] = Field(default="mock")
-    gpu_provider: Literal["simulated", "nvml", "cloud"] = Field(default="simulated")
+    # Provider modes (defaults require no paid API keys or GPU hardware)
+    llm_provider: Literal["mock", "openai_compatible"] = Field(default="mock")
+    gpu_provider: Literal["simulated", "nvml"] = Field(default="simulated")
 
     # PostgreSQL
     database_url: str = Field(
@@ -44,6 +44,21 @@ class Settings(BaseSettings):
 
     # Probes
     healthcheck_timeout_seconds: float = Field(default=3.0, gt=0.1, le=30.0)
+
+    # Auth & Security
+    jwt_secret_key: str = Field(
+        default="dev-only-change-this-secret-key-min-32-chars-gpu-copilot",
+        min_length=16,
+    )
+    jwt_algorithm: str = Field(default="HS256")
+    access_token_expire_minutes: int = Field(default=30, ge=1, le=1440)
+    refresh_token_expire_days: int = Field(default=7, ge=1, le=90)
+    rate_limit_requests_per_minute: int = Field(default=120, ge=1, le=10000)
+
+    # Simulation & GPU estimator defaults
+    simulation_seed: int = Field(default=42)
+    simulation_gpu_count: int = Field(default=6, ge=1, le=64)
+    default_vram_safety_margin_pct: float = Field(default=20.0, ge=0.0, le=100.0)
 
     @property
     def cors_origins_list(self) -> list[str]:
