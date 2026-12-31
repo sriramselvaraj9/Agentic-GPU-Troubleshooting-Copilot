@@ -72,6 +72,20 @@ flowchart TD
 - **Frontend:** Next.js 15 (App Router, standalone), React 19, TypeScript, Tailwind CSS, TanStack Query, Recharts, lucide-react
 - **Testing & Quality:** Pytest, pytest-asyncio, Ruff, Next.js production build & TypeScript strict checks
 
+## Screenshots
+
+### Cluster Overview Dashboard
+![Cluster Overview Dashboard](docs/screenshots/dashboard.jpg)
+
+### AI Copilot (Multi-Agent LangGraph Workflow)
+![AI Copilot](docs/screenshots/ai-copilot.jpg)
+
+### GPU Sizing & Deterministic Recommendation
+![GPU Sizing](docs/screenshots/gpu-sizing.jpg)
+
+### Knowledge Base (Qdrant RAG)
+![Knowledge Base](docs/screenshots/knowledge-base.jpg)
+
 ## Quick Start (Docker Compose)
 
 ```powershell
