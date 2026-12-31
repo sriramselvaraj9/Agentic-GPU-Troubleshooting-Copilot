@@ -16,11 +16,17 @@ def get_qdrant_client(settings: Settings | None = None) -> AsyncQdrantClient:
     global _qdrant_client
     if _qdrant_client is None:
         cfg = settings or get_settings()
-        _qdrant_client = AsyncQdrantClient(
-            url=cfg.qdrant_url,
-            api_key=cfg.normalized_qdrant_api_key,
-            timeout=int(max(1, round(cfg.healthcheck_timeout_seconds))),
-        )
+        target = cfg.qdrant_url.strip()
+        if target == ":memory:":
+            _qdrant_client = AsyncQdrantClient(location=":memory:")
+        elif target.startswith("local://"):
+            _qdrant_client = AsyncQdrantClient(path=target.removeprefix("local://"))
+        else:
+            _qdrant_client = AsyncQdrantClient(
+                url=target,
+                api_key=cfg.normalized_qdrant_api_key,
+                timeout=int(max(1, round(cfg.healthcheck_timeout_seconds))),
+            )
     return _qdrant_client
 
 

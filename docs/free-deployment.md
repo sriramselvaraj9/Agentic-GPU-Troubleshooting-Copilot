@@ -17,9 +17,13 @@ Deploy the entire GPU Copilot stack on free tiers with zero credit card required
 1. Create a free Redis database at https://upstash.com.
 2. Copy the `rediss://...` connection URL.
 
-### C. Vector DB — Qdrant Cloud (Free 1 GB cluster)
-1. Create a free cluster at https://cloud.qdrant.io.
-2. Copy the **Cluster URL** (`https://...cloud.qdrant.io`) and **API Key**.
+### C. Vector DB — Embedded Qdrant (Free, no credit card!)
+Qdrant Cloud may request a payment method even for free clusters. To avoid that completely, simply skip Qdrant Cloud and set on Render:
+```env
+QDRANT_URL=:memory:
+QDRANT_API_KEY=
+```
+*(Or use `QDRANT_URL=local:///tmp/qdrant_data` for local-disk persistence within a container lifetime. Documents uploaded via `/knowledge/upload` remain stored in Neon PostgreSQL and can be re-indexed after restarts.)*
 
 ---
 
