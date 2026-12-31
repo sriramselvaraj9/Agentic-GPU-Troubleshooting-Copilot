@@ -1,0 +1,1 @@
+"""GPU Copilot backend package."""
