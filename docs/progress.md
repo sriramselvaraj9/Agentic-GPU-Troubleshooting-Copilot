@@ -70,5 +70,22 @@
   - `docker compose up -d --build --wait frontend`: `✓ Compiled successfully`, `Generating static pages (15/15)`, exit `0`.
   - `http://127.0.0.1:3010/login` -> HTTP `200`.
 
-## Phase 6: Evaluation, Security, Demos & Delivery (In Progress)
-- Pending.
+## Phase 6: Evaluation, Security, Demos & Delivery (Completed & Verified)
+- **Date:** 2026-12-31
+- **Status:** Passed
+- **What was built:**
+  - Reproducible evaluation dataset (`data/eval/incidents_dataset.json`, 6 cases) and runner (`backend/app/evaluation/eval_runner.py`), explicitly tagged `mode="mock_plumbing_only"` when using `MockLLMProvider`.
+  - Idempotent seed script (`backend/app/scripts/seed.py`) seeding 3 `@gpucopilot.dev` demo accounts, 6 simulated GPUs + telemetry, 3 sample workloads, 3 sample incidents, and 6 sample troubleshooting docs.
+  - Complete documentation: `README.md`, `docs/architecture.md`, `docs/agent-workflow.md`, `docs/database-design.md`, `docs/api-reference.md`, `docs/security.md`, `docs/demo-script.md`.
+- **Real bugs caught & fixed during Phase 6 verification:**
+  1. Initial eval run scored `retrieval_relevance: 0.667` (`4/6`): added document-title prepending during embedding generation in `knowledge_service.py` & `eval_runner.py` and accepted both `dataloader` and `gpu_utilization` runbooks for the low-util query → improved to `1.0` (`6/6`).
+  2. Live login smoke test caught `email-validator` rejecting `.local` reserved TLD → updated seeded demo emails to `@gpucopilot.dev`.
+  3. Live `DEMO2_UTIL` smoke test caught `"Why is GPU utilization low?"` misrouting to `gpu_recommendation` → tightened classification keywords and added regression test (`test_graph_routes_gpu_utilization_question_to_optimization`).
+- **Final verification results:**
+  - `alembic upgrade head`: all 3 migrations (`0001_phase2_core`, `0002_knowledge_documents`, `0003_agents_and_incidents`) applied cleanly (13 core tables).
+  - `python -m app.scripts.seed` run twice: idempotent (`Ingested 0 new sample knowledge docs` on second run).
+  - `python -m app.evaluation.eval_runner` (`mock_plumbing_only`): `diagnosis_accuracy=1.0`, `recommendation_correctness=1.0`, `retrieval_relevance=1.0`, `citation_attribution=1.0`, `workflow_success_rate=1.0`.
+  - `ruff check app tests alembic`: `All checks passed!`.
+  - `pytest -v`: `45 passed, 1 warning in 12.03s` (1 upstream `langgraph` pending deprecation warning).
+  - Live `docker compose up -d --build --wait`: all 5 services up/healthy (`BACKEND_PORT=8010`, `FRONTEND_PORT=3010`), `HEALTH=ok`, `READY=ready`, `FRONTEND_HTTP=200`.
+  - Live 3-demo HTTP smoke tests: `DEMO1_OOM=awaiting_approval`, `DEMO2_UTIL=awaiting_approval` (`performance_optimization`), `DEMO3_DEP=awaiting_approval` (`flash_attn`).

@@ -64,7 +64,7 @@ export default function LoginPage() {
               required
               value={email}
               onChange={(e) => setEmail(e.target.value)}
-              placeholder="engineer@gpucopilot.local"
+              placeholder="engineer@gpucopilot.dev"
               className="w-full rounded-lg border border-border bg-canvas px-3 py-2 text-sm text-slate-100 outline-none focus:border-sky-500"
             />
           </div>

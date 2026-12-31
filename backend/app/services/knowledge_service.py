@@ -57,7 +57,9 @@ class KnowledgeService:
                 code="empty_chunks",
                 status_code=status.HTTP_400_BAD_REQUEST,
             )
-        vectors = self._embedder.embed_texts([chunk.text for chunk in chunks])
+        vectors = self._embedder.embed_texts(
+            [f"{doc.title}\n{chunk.text}" for chunk in chunks]
+        )
         payloads: list[dict[str, Any]] = [
             {
                 "document_id": str(doc.id),

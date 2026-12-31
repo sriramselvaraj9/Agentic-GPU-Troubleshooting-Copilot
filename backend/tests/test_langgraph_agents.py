@@ -166,3 +166,31 @@ async def test_graph_performance_optimization_detects_low_utilization() -> None:
     po = result["performance_optimization"]
     assert po["primary_bottleneck"] == "data_loading_or_cpu_starvation"
     assert len(po["proposals"]) >= 2
+
+
+async def test_graph_routes_gpu_utilization_question_to_optimization() -> None:
+    graph = build_copilot_graph(llm=MockLLMProvider(), retriever=None)
+    result = await graph.ainvoke(
+        {
+            "workflow_type": "chat",
+            "user_query": "Why is GPU utilization low?",
+            "workload": {
+                "model_type": "vision",
+                "model_size_params_b": 0.3,
+                "precision": "fp32",
+                "num_workers": 0,
+            },
+            "logs": "",
+            "gpu_inventory": _sample_inventory(),
+            "metrics_snapshot": [],
+            "iteration_count": 0,
+            "max_iterations": 12,
+            "trace_events": [],
+            "errors": [],
+        }
+    )
+    assert result["classification"]["primary_route"] == "performance_optimization"
+    assert result["performance_optimization"]["primary_bottleneck"] == (
+        "data_loading_or_cpu_starvation"
+    )
+    assert result["final_report"]["status"] == "awaiting_approval"

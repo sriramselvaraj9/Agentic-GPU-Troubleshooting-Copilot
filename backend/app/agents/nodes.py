@@ -183,10 +183,12 @@ def incident_classification_node(state: AgentState) -> dict[str, Any]:
         "importerror", "nccl", "failed",
     )
     opt_kw = (
-        "low utilization", "slow", "bottleneck", "dataloader",
-        "optimize", "throughput", "num_workers",
+        "low util", "utilization", "underutil", "starvation", "slow",
+        "bottleneck", "dataloader", "optimize", "throughput", "num_workers",
     )
-    gpu_kw = ("gpu", "recommend", "sizing", "vram", "which gpu", "hardware", "cost")
+    gpu_kw = (
+        "which gpu", "recommend", "sizing", "vram", "hardware", "cost", "select gpu",
+    )
 
     if any(k in query or k in logs for k in failure_kw):
         labels.append("failure")

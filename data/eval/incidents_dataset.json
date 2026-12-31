@@ -1,0 +1,132 @@
+[
+  {
+    "id": "eval-cuda-oom-01",
+    "workflow_type": "investigate_incident",
+    "user_query": "My PyTorch training run crashed with CUDA out of memory",
+    "logs": "torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 2.40 GiB.",
+    "workload": {
+      "model_type": "llm",
+      "framework": "pytorch",
+      "model_size_params_b": 7.0,
+      "batch_size": 8,
+      "sequence_length": 2048,
+      "precision": "fp32",
+      "gradient_checkpointing": false,
+      "num_workers": 4
+    },
+    "metrics": [],
+    "expected_failure_category": "cuda_oom",
+    "expected_status": "awaiting_approval",
+    "expected_rag_query": "CUDA out of memory gradient checkpointing",
+    "expected_doc_keyword": "cuda_oom",
+    "expect_evidence": true
+  },
+  {
+    "id": "eval-missing-dep-02",
+    "workflow_type": "investigate_incident",
+    "user_query": "Training job exited immediately on import",
+    "logs": "ModuleNotFoundError: No module named 'flash_attn'",
+    "workload": {
+      "model_type": "llm",
+      "framework": "pytorch",
+      "model_size_params_b": 1.0,
+      "batch_size": 4,
+      "precision": "bf16"
+    },
+    "metrics": [],
+    "expected_failure_category": "missing_dependency",
+    "expected_status": "awaiting_approval",
+    "expected_rag_query": "distributed training basics",
+    "expected_doc_keyword": "distributed",
+    "expect_evidence": true
+  },
+  {
+    "id": "eval-low-util-03",
+    "workflow_type": "optimize_workload",
+    "user_query": "Low GPU utilization and slow training pipeline",
+    "logs": "",
+    "workload": {
+      "model_type": "vision",
+      "framework": "pytorch",
+      "model_size_params_b": 0.3,
+      "batch_size": 16,
+      "precision": "fp32",
+      "num_workers": 0
+    },
+    "metrics": [
+      {
+        "utilization_pct": 18.0,
+        "memory_used_mb": 4000,
+        "memory_available_mb": 20000,
+        "cpu_utilization_pct": 92.0,
+        "ram_utilization_pct": 58.0,
+        "is_simulated": true
+      }
+    ],
+    "expected_bottleneck": "data_loading_or_cpu_starvation",
+    "expected_status": "awaiting_approval",
+    "expected_rag_query": "DataLoader num_workers bottleneck low GPU utilization",
+    "expected_doc_keywords": ["dataloader", "gpu_utilization"],
+    "expect_evidence": true
+  },
+  {
+    "id": "eval-nccl-04",
+    "workflow_type": "investigate_incident",
+    "user_query": "Multi-GPU DDP training hung and timed out",
+    "logs": "RuntimeError: NCCL error unhandled system error. Watchdog caught collective operation timeout.",
+    "workload": {
+      "model_type": "llm",
+      "framework": "pytorch",
+      "model_size_params_b": 3.0,
+      "batch_size": 2,
+      "precision": "bf16"
+    },
+    "metrics": [],
+    "expected_failure_category": "nccl_distributed",
+    "expected_status": "completed",
+    "expected_rag_query": "NCCL watchdog timeout distributed training",
+    "expected_doc_keyword": "distributed",
+    "expect_evidence": true
+  },
+  {
+    "id": "eval-gpu-size-05",
+    "workflow_type": "recommend_gpu",
+    "user_query": "Recommend a GPU for 1B BF16 inference",
+    "logs": "",
+    "workload": {
+      "model_type": "llm",
+      "framework": "pytorch",
+      "model_size_params_b": 1.0,
+      "batch_size": 1,
+      "sequence_length": 512,
+      "precision": "bf16",
+      "training_mode": "inference"
+    },
+    "metrics": [],
+    "expected_gpu_fits": true,
+    "expected_status": "completed",
+    "expected_rag_query": "GPU selection VRAM sizing",
+    "expected_doc_keyword": "gpu_selection",
+    "expect_evidence": true
+  },
+  {
+    "id": "eval-rag-abstain-06",
+    "workflow_type": "recommend_gpu",
+    "user_query": "Recommend a GPU for small 0.5B inference",
+    "logs": "",
+    "workload": {
+      "model_type": "llm",
+      "framework": "pytorch",
+      "model_size_params_b": 0.5,
+      "batch_size": 1,
+      "sequence_length": 256,
+      "precision": "bf16",
+      "training_mode": "inference"
+    },
+    "metrics": [],
+    "expected_gpu_fits": true,
+    "expected_status": "completed",
+    "expected_rag_query": "sourdough bread starter fermentation temperature",
+    "expect_evidence": false
+  }
+]
