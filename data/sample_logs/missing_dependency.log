@@ -1,0 +1,5 @@
+2026-12-31 09:20:01 INFO launcher.py:21 Initializing training container
+Traceback (most recent call last):
+  File "train.py", line 14, in <module>
+    import flash_attn
+ModuleNotFoundError: No module named 'flash_attn'

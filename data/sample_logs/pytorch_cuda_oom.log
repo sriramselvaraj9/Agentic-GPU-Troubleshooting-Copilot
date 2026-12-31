@@ -1,0 +1,8 @@
+2026-12-31 09:00:01 INFO trainer.py:142 Starting PyTorch fine-tuning job (llama-7b, batch_size=8, seq_len=2048, precision=fp32)
+2026-12-31 09:00:04 INFO trainer.py:168 Loading weights onto cuda:0 (NVIDIA A10G 24GB)
+2026-12-31 09:00:09 ERROR trainer.py:214 Traceback (most recent call last):
+  File "train.py", line 214, in train_step
+    loss.backward()
+torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 2.40 GiB. GPU 0 has a total capacity of 22.06 GiB of which 412.00 MiB is free.
+Process 19422 has 21.65 GiB memory in use.
+Of the allocated memory 19.82 GiB is allocated by PyTorch, and 1.14 GiB is reserved by PyTorch but unallocated.

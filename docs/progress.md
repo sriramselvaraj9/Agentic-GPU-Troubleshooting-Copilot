@@ -58,8 +58,17 @@
   - `ruff check app tests alembic`: `All checks passed!`.
   - `pytest -v`: `43 passed, 1 warning in 12.43s`. (1 upstream `langgraph` pending deprecation warning.)
 
-## Phase 5: Next.js Frontend (In Progress)
-- Pending.
+## Phase 5: Next.js Frontend (Completed & Verified)
+- **Date:** 2026-12-31
+- **Status:** Passed
+- **What was built:**
+  - Next.js 15 + TypeScript + Tailwind CSS + TanStack Query + Recharts + lucide-react dark-mode responsive dashboard under `frontend/`.
+  - All pages wired to real backend APIs with loading, error, and empty states, JWT attach/refresh rotation, and prominent `SIMULATED GPU DATA` badge:
+    `/login`, `/register`, `/`, `/gpus`, `/workloads`, `/workloads/[id]`, `/incidents`, `/incidents/[id]`, `/copilot`, `/recommend`, `/knowledge`, `/executions`, `/approvals`, `/settings`.
+  - Multi-stage standalone `frontend/Dockerfile` and `frontend` service added to `docker-compose.yml` (`FRONTEND_PORT`, local `.env` uses `3010`).
+- **Verification results:**
+  - `docker compose up -d --build --wait frontend`: `✓ Compiled successfully`, `Generating static pages (15/15)`, exit `0`.
+  - `http://127.0.0.1:3010/login` -> HTTP `200`.
 
-## Phase 6: Evaluation, Security, Demos & Delivery (Pending)
+## Phase 6: Evaluation, Security, Demos & Delivery (In Progress)
 - Pending.

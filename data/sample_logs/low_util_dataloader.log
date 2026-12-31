@@ -1,0 +1,4 @@
+2026-12-31 09:10:01 INFO trainer.py:88 Starting vision training run (num_workers=0, pin_memory=False)
+2026-12-31 09:10:15 INFO profiler.py:44 step=10 data_time=1.84s compute_time=0.19s gpu_util=18% cpu_util=92%
+2026-12-31 09:10:30 INFO profiler.py:44 step=20 data_time=1.91s compute_time=0.18s gpu_util=16% cpu_util=95%
+2026-12-31 09:10:45 WARNING profiler.py:61 GPU utilization remained below 25% for 3 consecutive windows.

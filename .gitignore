@@ -33,3 +33,4 @@ postgres_data/
 redis_data/
 uploads/
 *.log
+!data/sample_logs/*.log
